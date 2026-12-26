@@ -128,7 +128,7 @@ const SidebarNavbar = ({ isPrivateStatus }) => {
         </Link>
 
         
-        {VITE_AUDIT_ADMIN_USER_ID === user.id
+        {VITE_AUDIT_ADMIN_USER_ID === user?.id
 
           ??
           <Link

@@ -96,14 +96,14 @@ const ChatBox = ({ user, selectedUser, localUser, onLastMessageUpdate, onBack })
   useEffect(() => {
 
     if (!selectedUser || !user) return;
+
     const hanldleCreateOrFetchChat = async () => {
       try {
 
-        const res = await createOrFetchChat({ senderId: user.id, receiverId: selectedUser._id })
+        const res = await createOrFetchChat({ senderId: user?.id, receiverId: selectedUser?._id })
 
-        // // console.log("ChatId :",res.data)
+        
         setChatId(res.data._id);
-
 
         onLastMessageUpdate(res.data.lastMessage);
         setlastMessage(res.data.lastMessage);
@@ -132,6 +132,7 @@ const ChatBox = ({ user, selectedUser, localUser, onLastMessageUpdate, onBack })
       let msgLengthBefore = messages.length;
 
       const res = await getChatMessages(chatId, pageNumber)
+
 
       setMessages(prev =>
         pageNumber === 1 ? res.data.messages : [...res.data.messages, ...prev]

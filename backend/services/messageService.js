@@ -102,6 +102,7 @@ const sendMessage = async (req) => {
 // get messages
 const getMessages = async (req) => {
 
+
   const { chatId } = req.params;
   const { page = 1, limit = 20 } = req.query;
 
